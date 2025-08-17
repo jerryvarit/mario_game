@@ -1,0 +1,102 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a2980, #26d0ce);
+    font-family: 'Press Start 2P', cursive, Arial, sans-serif;
+    overflow: hidden;
+    /* Add subtle animation to background */
+    animation: bgAnimation 20s ease infinite;
+}
+
+@keyframes bgAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#game-container {
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    /* Add 3D effect */
+    transform: perspective(1000px) rotateX(2deg);
+    transition: transform 0.3s ease;
+}
+
+#game-container:hover {
+    transform: perspective(1000px) rotateX(0deg);
+}
+
+#gameCanvas {
+    border: 6px solid #5d4037;
+    border-radius: 8px;
+    background: linear-gradient(to bottom, #87CEEB, #6B8CFF);
+    display: block;
+    /* Add subtle shadow inside canvas */
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+#game-info {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    color: white;
+    font-size: 14px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    background: rgba(0,0,0,0.7);
+    padding: 12px;
+    border-radius: 8px;
+    /* Add border */
+    border: 2px solid #FFD700;
+    /* Add subtle glow */
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+#controls-info {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    color: white;
+    font-size: 12px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+    background: rgba(0,0,0,0.7);
+    padding: 12px;
+    border-radius: 8px;
+    /* Add border */
+    border: 2px solid #4CAF50;
+    /* Add subtle glow */
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.cloud:before,
+.cloud:after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+}
+
+.cloud:before {
+    width: 60px;
+    height: 60px;
+    top: -30px;
+    left: 5px;
+}
+
+.cloud:after {
+    width: 40px;
+    height: 40px;
+    top: -15px;
+    right: 5px;
+}
